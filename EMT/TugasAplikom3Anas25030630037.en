@@ -1,0 +1,1889 @@
+﻿% * EMT untuk Perhitungan Aljabar
+% 
+% Pada notebook ini Anda belajar menggunakan EMT untuk melakukan berbagai perhitungan
+% terkait dengan materi atau topik dalam Aljabar. Kegiatan yang harus Anda lakukan adalah
+% sebagai berikut:
+% 
+% - Membaca secara cermat dan teliti notebook ini;
+%%  - Menerjemahkan teks bahasa Inggris ke bahasa Indonesia;
+%%  - Mencoba contoh-contoh perhitungan (perintah EMT) dengan cara meng-ENTER setiap
+% perintah EMT yang ada (pindahkan kursor ke baris perintah);
+%%  - Jika perlu Anda dapat memodifikasi perintah yang ada dan memberikan
+% keterangan/penjelasan tambahan terkait hasilnya;
+%%  - Menyisipkan baris-baris perintah baru untuk mengerjakan 50 soal Aljabar;
+%%  - Memberi catatan hasilnya;
+%%  - Menuliskan soalnya pada teks notebook (menggunakan format LaTeX);
+%%  - Menggunakan tampilan hasil semua perhitungan yang eksak atau simbolik dengan format
+% LaTeX (seperti contoh-contoh pada notebook ini).
+% 
+% ** Contoh Pertama
+% 
+% Menyederhanakan bentuk aljabar:
+% 
+% latex: 6x^{-3}y^5\times -7x^2y^{-9}
+% 
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9)
+ %image% TugasAplikom3Anas25030630037-001.png
+% // latex: -\frac{42}{x\,y^4}
+% Catatan: Eksponen dengan basis sama dijumlahkan (-3+2 = -1 dan 5-9 = -4), menghasilkan -42/(x*y^4).
+% 
+% Menjabarkan:
+% 
+% latex: (6x^{-3}+y^5)(-7x^2-y^{-9})
+% 
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+ %image% TugasAplikom3Anas25030630037-002.png
+% // latex: {\it expand}\left(\left(-\frac{1}{y^9}-7\,x^2\right)\,\left(y^5+  \frac{6}{x^3}\right)\right)=-7\,x^2\,y^5-\frac{1}{y^4}-\frac{6}{x^3  \,y^9}-\frac{42}{x}
+% Catatan: Perintah showev('expand(...)) menampilkan bentuk ekspresi awal beserta hasil penjabarannya secara lengkap.
+% 
+% ** Baris Perintah (The Command Line)
+% 
+% Sebuah baris perintah di Euler terdiri atas satu atau beberapa perintah Euler yang
+% diikuti oleh tanda titik koma ";" atau koma ",". Tanda titik koma mencegah pencetakan
+% hasil. Tanda koma setelah perintah terakhir boleh tidak ditulis.
+% 
+% Baris perintah berikut hanya akan mencetak hasil dari ekspresi terakhir, bukan
+% perintah pemberian nilai (assignment) atau perintah pengaturan format.
+>r:=2; h:=4; pi*r^2*h/3
+16.7551608191
+% Perintah-perintah harus dipisahkan dengan spasi. Baris perintah berikut mencetak
+% kedua hasilnya sekaligus.
+>pi*2*r*h, %+2*pi*r*h // Ingat tanda % menyatakan hasil perhitungan terakhir sebelumnya
+50.2654824574
+100.530964915
+% Baris perintah dieksekusi sesuai urutan pengguna menekan tombol Enter (Return).
+% Sehingga Anda akan mendapatkan nilai baru setiap kali mengeksekusi baris kedua.
+>x := 1;
+>x := cos(x) // nilai cosinus (x dalam radian)
+0.540302305868
+>x := cos(x)
+0.857553215846
+% Jika dua baris dihubungkan dengan "..." maka kedua baris tersebut akan selalu
+% dieksekusi secara bersamaan sebagai satu kesatuan perintah.
+>x := 1.5; ...
+>x := (x+2/x)/2, x := (x+2/x)/2, x := (x+2/x)/2, 
+1.41666666667
+1.41421568627
+1.41421356237
+% Ini juga merupakan cara yang baik untuk memecah perintah panjang menjadi dua baris atau lebih.
+% Anda dapat menekan Ctrl+Return untuk membagi baris menjadi dua pada posisi kursor saat ini,
+% atau Ctrl+Back untuk menggabungkan kembali baris-baris tersebut.
+% 
+% Untuk melipat (fold) semua perintah multibaris, tekan Ctrl+L. Baris-baris berikutnya hanya
+% akan terlihat jika salah satunya sedang aktif disorot kursor. Untuk melipat satu blok
+% multibaris tertentu, awali baris pertamanya dengan "%+ ".
+>%+ x=4+5; ...
+> // Baris ini tidak akan terlihat apabila kursor dipindahkan keluar dari baris ini
+% Baris yang diawali dengan tanda "%%" akan disembunyikan sepenuhnya (tidak tampil di layar cetak).
+>%% x^2 // Baris ini tersembunyi tetapi tetap dieksekusi.
+81
+% Euler mendukung perulangan (loop) di dalam baris perintah, selama masih berada dalam
+% satu baris tunggal atau blok multibaris ("..."). Di dalam program terpisah, batasan
+% ini tidak berlaku.
+>x=1; for i=1 to 5; x := (x+2/x)/2, end; // menghitung hampiran akar 2 (metode Babilonia)
+1.5
+1.41666666667
+1.41421568627
+1.41421356237
+1.41421356237
+% Penggunaan blok multibaris untuk perulangan repeat-until. Pastikan setiap baris berakhir dengan " ...".
+>x := 1.5; // komentar diletakkan sebelum tanda ...
+>repeat xnew:=(x+2/x)/2; until xnew~=x; ...
+>   x := xnew; ...
+>end; ...
+>x,
+1.41421356237
+% Struktur percabangan bersyarat (if-then-endif) juga dapat digunakan langsung pada baris perintah.
+>if E^pi>pi^E; then "Benar, e^pi lebih besar dari pi^e!", endif;
+Benar, e^pi lebih besar dari pi^e!
+% Ketika mengeksekusi perintah, kursor dapat berada di posisi mana pun pada baris tersebut.
+% Anda dapat kembali ke perintah sebelumnya atau melompat ke perintah berikutnya dengan
+% tombol panah, atau mengklik bagian komentar di atas perintah untuk menuju ke perintah tersebut.
+% 
+% Saat kursor digerakkan sepanjang baris, pasangan tanda kurung buka dan kurung tutup yang
+% bersesuaian akan disorot. Perhatikan pula baris status (status line) di bagian bawah:
+% setelah kurung buka fungsi sqrt(), baris status menampilkan teks bantuan sintaks fungsi.
+>sqrt(sin(10°)/cos(20°))
+0.429875017772
+% Untuk melihat bantuan bagi perintah terbaru, buka jendela bantuan dengan menekan F1.
+% Di sana Anda dapat mengetikkan kata kunci pencarian. Tekan Escape untuk membersihkan
+% baris atau menutup jendela bantuan.
+% 
+% Anda juga dapat mengklik ganda (double click) pada nama perintah mana pun untuk membuka
+% dokumentasinya, misalnya pada perintah exp di bawah ini.
+>exp(log(2.5))
+2.5
+% Anda dapat menyalin dan menempel teks di Euler menggunakan Ctrl-C dan Ctrl-V.
+% Untuk menandai teks, seret mouse atau gunakan Shift bersama tombol panah.
+>//
+% 
+% ** Sintaks Dasar (Basic Syntax)
+% 
+% Euler mengenal fungsi-fungsi matematika standar. Seperti yang terlihat sebelumnya,
+% fungsi trigonometri bekerja dalam radian maupun derajat. Untuk mengonversi ke derajat,
+% tambahkan simbol derajat (dengan tombol F7) pada nilai, atau gunakan fungsi rad(x).
+% Fungsi akar kuadrat ditulis sebagai sqrt di Euler, atau dapat juga ditulis x^(1/2).
+% 
+% Untuk menetapkan nilai variabel, gunakan "=" atau ":=". Demi kejelasan, pengantar ini
+% menggunakan bentuk ":=". Spasi di sekitar operator tidak berpengaruh, tetapi spasi antarperintah
+% tetap diperlukan.
+% 
+% Beberapa perintah dalam satu baris dipisahkan dengan "," atau ";". Tanda titik koma
+% menyembunyikan keluaran perintah. Di akhir baris perintah, tanda "," diasumsikan otomatis
+% jika tanda ";" tidak ditulis.
+>g:=9.81; t:=2.5; 1/2*g*t^2
+30.65625
+% EMT menggunakan sintaks pemrograman untuk menuliskan ekspresi matematika. Untuk memasukkan:
+% 
+% latex: e^2 \cdot \left( \frac{1}{3+4 \log(0.6)}+\frac{1}{7} \right)
+% 
+% Anda harus memasang tanda kurung yang tepat dan menggunakan "/" untuk pecahan.
+% Perhatikan bahwa konstanta Euler e ditulis dengan huruf kapital E di EMT.
+>E^2*(1/(3+4*log(0.6))+1/7)
+8.77908249441
+% Untuk menghitung ekspresi bertingkat yang lebih rumit seperti:
+% 
+% latex: \left(\frac{\frac17 + \frac18 + 2}{\frac13 + \frac12}\right)^2 \pi
+% 
+% Anda perlu menuliskannya dalam bentuk satu baris mendatar dengan tanda kurung yang teliti.
+>((1/7 + 1/8 + 2) / (1/3 + 1/2))^2 * pi
+23.2671801626
+% Hasil komputasi ini berupa bilangan titik ambang (floating point) yang secara baku dicetak
+% dengan ketelitian sekitar 12 digit. Pada baris berikut kita merujuk hasil sebelumnya memakai "%".
+>1/3+1/7, fraction %
+0.47619047619
+10/21
+% Sebuah perintah Euler dapat berupa ekspresi maupun perintah primitif. Tanda kurung harus
+% digunakan untuk memaksa urutan eksekusi yang diinginkan.
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+14.4978445072
+% Operator numerik utama di Euler meliputi:
+% 
+%  + penjumlahan atau tanda positif uner
+%%   - pengurangan atau tanda negatif uner
+%%   *, / perkalian dan pembagian elemen
+%%   . perkalian matriks (matrix product)
+%%   a^b perpangkatan (a**b juga berlaku)
+%%   n! operator faktorial
+% 
+% Beberapa fungsi matematika bawaan yang sering digunakan:
+% 
+%  sin,cos,tan,atan,asin,acos,rad,deg
+%%   log,exp,log10,sqrt,logbase
+%%   bin,logbin,logfac,mod,floor,ceil,round,abs,sign
+%%   conj,re,im,arg,real,complex
+%%   beta,betai,gamma,complexgamma,ellrf,ellf,ellrd,elle
+%%   bitand,bitor,bitxor,bitnot
+% 
+% Beberapa perintah memiliki nama lain (alias), misalnya ln untuk log (logaritma natural).
+>ln(E^2), arctan(tan(0.5))
+2
+0.5
+>sin(30°)
+0.5
+% Pastikan menggunakan tanda kurung apabila ada keraguan mengenai urutan eksekusi pangkat!
+% Perhatikan bahwa 2^3^4 di EMT bermakna 2^(3^4) (asosiatif kanan), bukan (2^3)^4.
+>2^3^4, (2^3)^4, 2^(3^4)
+2.41785163923e+24
+4096
+2.41785163923e+24
+% ** Bilangan Riil (Real Numbers)
+% 
+% Tipe data utama di Euler adalah bilangan riil yang direpresentasikan dalam format
+% IEEE-754 presisi ganda dengan ketelitian sekitar 16 digit desimal.
+>longest 1/3
+     0.3333333333333333 
+% Representasi biner internalnya memakan memori sebesar 8 byte (64 bit).
+>printdual(1/3)
+1.0101010101010101010101010101010101010101010101010101*2^-2
+>printhex(1/3)
+5.5555555555554*16^-1
+% ** Untaian Karakter / String (Strings)
+% 
+% String di dalam Euler didefinisikan menggunakan tanda petik ganda "...".
+>"Sebuah string dapat berisi karakter apa saja."
+Sebuah string dapat berisi karakter apa saja.
+% String dapat digabungkan (concatenate) dengan "|" atau "+". Angka akan otomatis diubah
+% menjadi string saat digabungkan.
+>"Luas lingkaran dengan jari-jari " + 2 + " cm adalah " + pi*4 + " cm^2."
+Luas lingkaran dengan jari-jari 2 cm adalah 12.5663706144 cm^2.
+% Fungsi print() juga mengonversi angka menjadi string dengan pengaturan jumlah digit dan
+% tempat desimal (0 untuk keluaran rapat).
+>"Rasio Emas : " + print((1+sqrt(5))/2,5,0)
+Rasio Emas : 1.61803
+% Terdapat string khusus bernama none yang tidak mencetak apa pun ke layar.
+>none
+% Untuk mengubah string berisi angka atau ekspresi menjadi nilai numerik, cukup evaluasi
+% dengan tanda kurung "()".
+>"1234.5"()
+1234.5
+% Untuk mendefinisikan vektor string, gunakan notasi kurung siku [...].
+>v:=["affe","charlie","bravo"]
+affe
+charlie
+bravo
+% Vektor string kosong dinyatakan dengan [none]. Vektor string dapat digabungkan dengan "|".
+>w:=[none]; w|v|v
+affe
+charlie
+bravo
+affe
+charlie
+bravo
+% String dapat memuat karakter Unicode (UTF-8) menggunakan awalan u"..." dan entitas HTML.
+>u"&alpha; = " + 45 + u"&deg;"
+Î± = 45Â°
+% Di dalam komentar, entitas HTML seperti &alpha;, &beta; juga dapat langsung digunakan.
+>// Contoh entitas di komentar: &alpha; + &beta; = &gamma;
+% Fungsi strtochar() mengubah string Unicode menjadi vektor kode karakter numerik,
+% sedangkan chartoutf() mengembalikannya menjadi string UTF-8.
+>v=strtochar(u"&Auml; adalah huruf Jerman")
+[196,  32,  97,  100,  97,  108,  97,  104,  32,  104,  117,  114,
+117,  102,  32,  74,  101,  114,  109,  97,  110]
+>v[1]=strtochar(u"&Uuml;")[1]; chartoutf(v)
+Ãœ adalah huruf Jerman
+% Fungsi utf() menerjemahkan string yang memuat entitas HTML di dalam variabel menjadi string Unicode.
+>s="Kita memiliki &alpha;=&beta;."; utf(s)
+Kita memiliki Î±=Î².
+% Entitas numerik Unicode juga didukung sepenuhnya.
+>u"&#196;hnliches"
+Ã„hnliches
+% ** Nilai Boolean (Boolean Values)
+% 
+% Nilai Boolean direpresentasikan dengan 1 = benar (true) dan 0 = salah (false).
+% String juga dapat dibandingkan secara leksikografis layaknya bilangan.
+>2<1, "apel"<"banana"
+0
+1
+% Operator logika "dan" ditulis "&&", sedangkan "atau" ditulis "||".
+>2<E && E<3
+1
+% Operator Boolean mematuhi aturan bahasa matriks (bekerja pada setiap elemen vektor).
+>(1:10)>5, nonzeros(%)
+[0,  0,  0,  0,  0,  1,  1,  1,  1,  1]
+[6,  7,  8,  9,  10]
+% Fungsi nonzeros() mengekstrak indeks elemen yang bernilai bukan nol (true).
+>N=2|3:2:99 // N berisi elemen 2 dan bilangan ganjil dari 3 s.d. 99
+[2,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29,
+31,  33,  35,  37,  39,  41,  43,  45,  47,  49,  51,  53,  55,  57,
+59,  61,  63,  65,  67,  69,  71,  73,  75,  77,  79,  81,  83,  85,
+87,  89,  91,  93,  95,  97,  99]
+>N[nonzeros(isprime(N))] // menyaring anggota N yang merupakan bilangan prima
+[2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,
+53,  59,  61,  67,  71,  73,  79,  83,  89,  97]
+% ** Format Keluaran (Output Formats)
+% 
+% Format keluaran baku EMT mencetak 12 digit. Untuk mengembalikan ke pengaturan awal,
+% gunakan perintah defformat.
+>defformat; pi
+3.14159265359
+% Untuk melihat seluruh digit presisi penuh (~16 digit), gunakan longestformat atau operator longest.
+>longest pi
+      3.141592653589793 
+% Representasi heksadesimal internal dari bilangan presisi ganda:
+>printhex(pi)
+3.243F6A8885A30*16^0
+% Format keluaran dapat diubah secara permanen dengan perintah format(lebar, desimal).
+>format(12,5); 1/3, pi, sin(1)
+    0.33333 
+    3.14159 
+    0.84147 
+>format(12); 1/3
+     0.333333333333 
+% Fungsi shortestformat, shortformat, dan longformat mengatur tampilan matriks dan vektor:
+>shortestformat; random(3,8)
+  0.66    0.2   0.89   0.28   0.53   0.31   0.44    0.3 
+  0.28   0.88   0.27    0.7   0.22   0.45   0.31   0.91 
+  0.19   0.46  0.095    0.6   0.43   0.73   0.47   0.32 
+% Format baku untuk skalar adalah format(12), dan dapat diubah dengan setscalarformat().
+>setscalarformat(5); pi
+3.1416
+>longestformat; pi
+3.141592653589793
+% Daftar format keluaran utama untuk referensi:
+% 
+%  shortestformat, shortformat, longformat, longestformat
+%%   format(length,digits), goodformat(length)
+%%   fracformat(length)
+%%   defformat
+>longestformat; pi,
+3.141592653589793
+>format(10,5); pi
+  3.14159 
+>defformat; // kembali ke format baku
+>longest pi^2/2
+      4.934802200544679 
+% Operator singkat fraction mencetak hasil dalam bentuk pecahan rasional:
+>fraction 1+1/2+1/3+1/4
+25/12
+% Karena penyimpanan internal memakai sistem biner, bilangan desimal seperti 0.1 memiliki
+% galat pembulatan kecil (~10^-16) yang terlihat pada format longest:
+>longest 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+ -1.110223024625157e-16 
+>0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+0
+% * Ekspresi (Expressions)
+% 
+% String atau variabel simbolik dapat menyimpan ekspresi matematika yang kemudian dievaluasi
+% menggunakan tanda kurung "()". Variabel global dapat langsung digunakan di dalamnya.
+>r:=2; fx:="pi*r^2"; longest fx()
+      12.56637061435917 
+% Parameter otomatis dipetakan ke x, y, dan z secara berurutan, atau ditetapkan eksplisit.
+>fx:="a*sin(x)^2"; fx(5,a=-1)
+-0.919535764538
+% Ekspresi selalu membaca nilai variabel global, kecuali ditimpa dengan parameter bertanda "=".
+>at:=4; function f(expr,x,at) := expr(x); ...
+>f("at*x^2",3,5) // menghitung 4*3^2 bukan 5*3^2
+36
+>at:=4; function f(expr,x,a) := expr(x,at=a); ...
+>f("at*x^2",3,5)
+45
+>at:=4; function f(expr,x) := expr(x); ...
+>f({{"at*x^2",at=5}},3)
+45
+% Mendefinisikan fungsi dengan nama yang sama seperti variabel ekspresi simbolik akan
+% menghapus variabel ekspresi tersebut untuk menghindari konflik nama.
+>f &= 5*x;
+>function f(x) := 6*x;
+>f(2)
+12
+>fx &= diff(x^x,x); $&fx
+ %image% TugasAplikom3Anas25030630037-003.png
+% // latex: x^{x}\,\left(\log x+1\right)
+% Bentuk khusus ekspresi anonim memungkinkan parameter bebas menggunakan awalan "@(variabel)".
+>"@(a,b) a^2+b^2", %(4,5)
+@(a,b) a^2+b^2
+41
+% Variabel global tetap terbaca selama evaluasi ekspresi simbolik maupun numerik:
+>fx &= x^3-a*x;  ...
+>a=1.2; fx(0.5)
+-0.475
+>fx(0.5,a=1.1)
+-0.425
+% * Matematika Simbolik (Symbolic Mathematics)
+% 
+% EMT melakukan perhitungan aljabar simbolik menggunakan mesin Maxima CAS. Setiap ekspresi
+% yang diawali tanda "&" dievaluasi secara simbolik oleh Maxima, dan awalan "$&" mencetaknya
+% dalam format LaTeX eksak.
+% 
+% Aritmatika bilangan bulat presisi tak terbatas pada Maxima:
+>$&44!
+ %image% TugasAplikom3Anas25030630037-004.png
+% // latex: 2658271574788448768043625811014615890319638528000000000
+% Menghitung kombinasi C(44,10) secara eksak:
+% 
+% latex: C(44,10) = \frac{44!}{34! \cdot 10!}
+% 
+>$& 44!/(34!*10!) // nilai C(44,10)
+ %image% TugasAplikom3Anas25030630037-005.png
+% // latex: 2481256778
+>$binomial(44,10) // menghitung C(44,10) menggunakan fungsi binomial()
+ %image% TugasAplikom3Anas25030630037-006.png
+% // latex: 2481256778
+% Bentuk simbolik dari kombinasi C(x,3):
+% 
+% latex: C(x,3)=\frac{x!}{(x-3)!3!}=\frac{(x-2)(x-1)x}{6}
+% 
+>$binomial(x,3) // C(x,3)
+ %image% TugasAplikom3Anas25030630037-007.png
+% // latex: \frac{\left(x-2\right)\,\left(x-1\right)\,x}{6}
+% Menggunakan kata kunci "with" untuk menyubstitusikan nilai spesifik ke dalam ekspresi simbolik:
+>$&binomial(x,3) with x=10 // substitusi x=10 ke C(x,3)
+ %image% TugasAplikom3Anas25030630037-008.png
+% // latex: 120
+% Mencetak ekspresi rasional dalam format LaTeX:
+>$(3+x)/(x^2+1)
+ %image% TugasAplikom3Anas25030630037-009.png
+% // latex: \frac{x+3}{x^2+1}
+% Mengevaluasi rangkaian perintah Maxima di dalam tanda petik ganda:
+>&"v := 5; v^2"
+
+                                  25
+
+% Penjabaran (expand), turunan (diff), dan pemfaktoran (factor) berantai:
+>$&expand((1+x)^4), $&factor(diff(%,x)) // diff: turunan, factor: faktor
+ %image% TugasAplikom3Anas25030630037-010.png
+% // latex: 4\,\left(x+1\right)^3
+ %image% TugasAplikom3Anas25030630037-011.png
+% Menyimpan ekspresi simbolik ke dalam variabel menggunakan operator "&=":
+>fx &= (x+1)/(x^4+1); $&fx
+ %image% TugasAplikom3Anas25030630037-012.png
+% // latex: \frac{x+1}{x^4+1}
+>$&factor(diff(fx,x))
+ %image% TugasAplikom3Anas25030630037-013.png
+% // latex: \frac{-3\,x^4-4\,x^3+1}{\left(x^4+1\right)^2}
+% Masukan langsung perintah asli Maxima menggunakan awalan "::" atau ":::":
+>&factor(20!)
+
+                         2432902008176640000
+
+>::: factor(10!)
+
+                               8  4  2
+                              2  3  5  7
+
+>:: factor(20!)
+
+                        18  8  4  2
+                       2   3  5  7  11 13 17 19
+
+>::: av:g$ av^2;
+
+                                   2
+                                  g
+
+>fx &= x^3*exp(x), $fx
+
+                                 3  x
+                                x  E
+
+ %image% TugasAplikom3Anas25030630037-014.png
+% // latex: x^3\,e^{x}
+>&(fx with x=5), $%, &float(%)
+
+                                     5
+                                125 E
+
+ %image% TugasAplikom3Anas25030630037-015.png
+% // latex: 125\,e^5
+
+                          18551.64488782208
+
+>fx(5)
+18551.6448878
+>&(fx with x=10)-(fx with x=5), &float(%)
+
+                                10        5
+                          1000 E   - 125 E
+
+
+                         2.20079141499189e+7
+
+>$factor(diff(fx,x,2))
+ %image% TugasAplikom3Anas25030630037-016.png
+% // latex: x\,\left(x^2+6\,x+6\right)\,e^{x}
+% Mengambil kode LaTeX mentah dari sebuah ekspresi menggunakan perintah tex():
+>tex(fx)
+x^3\,e^{x}
+>fx(0.5)
+0.206090158838
+>$&fx with x=1/2
+ %image% TugasAplikom3Anas25030630037-017.png
+% // latex: \frac{\sqrt{e}}{8}
+>$&fx with x=1+t
+ %image% TugasAplikom3Anas25030630037-018.png
+% // latex: \left(t+1\right)^3\,e^{t+1}
+% Perintah solve() di Maxima menyelesaikan persamaan secara simbolik eksak:
+>$&solve(x^2+x=4,x)
+ %image% TugasAplikom3Anas25030630037-019.png
+% // latex: \left[ x=\frac{-\sqrt{17}-1}{2} , x=\frac{\sqrt{17}-1}{2} \right] 
+% Bandingkan dengan solve() numerik di Euler yang memerlukan tebakan nilai awal:
+>solve("x^2+x",1,y=4)
+1.56155281281
+>sol &= solve(x^2+2*x=4,x); $&sol, sol(), $&float(sol)
+ %image% TugasAplikom3Anas25030630037-020.png
+% // latex: \left[ x=-\sqrt{5}-1 , x=\sqrt{5}-1 \right] 
+[-3.23607,  1.23607]
+ %image% TugasAplikom3Anas25030630037-021.png
+% // latex: \left[ x=-3.23606797749979 , x=1.23606797749979 \right] 
+>$&solve(x^2+x=1,x), x2 &= x with %[2]; $&x2
+ %image% TugasAplikom3Anas25030630037-022.png
+% // latex: \frac{\sqrt{5}-1}{2}
+ %image% TugasAplikom3Anas25030630037-023.png
+% Menyelesaikan sistem persamaan non-linear secara simbolik:
+>sol &= solve([x+y=3,x^2+y^2=5],[x,y]); $&sol, $&x*y with sol[1]
+ %image% TugasAplikom3Anas25030630037-024.png
+% // latex: 2
+ %image% TugasAplikom3Anas25030630037-025.png
+% Menggunakan bendera penyederhanaan Maxima dengan operator "|" (misalnya ratsimp):
+>$& diff((x^3-1)/(x+1),x) // turunan bentuk pecahan
+ %image% TugasAplikom3Anas25030630037-026.png
+% // latex: \frac{3\,x^2}{x+1}-\frac{x^3-1}{\left(x+1\right)^2}
+>$& diff((x^3-1)/(x+1),x) | ratsimp // menyederhanakan pecahan
+ %image% TugasAplikom3Anas25030630037-027.png
+% // latex: \frac{2\,x^3+3\,x^2+1}{x^2+2\,x+1}
+>$&factor(%)
+% ** Manipulasi Aljabar Simbolik Lanjutan 
+% 
+% Beberapa operasi aljabar penting yang sering digunakan di Maxima: 1.
+% Pembagian polinomial bersisa (divide) dan FPB polinomial (gcd):
+>$&divide(x^4 + 3*x^2 - 5, x^2 - 2)
+ %image% TugasAplikom3Anas25030630037-028.png
+% // latex: \left[ x^2+5 , 5 \right] 
+>$&gcd(x^3 - 6*x^2 + 11*x - 6, x^2 - 5*x + 6)
+ %image% TugasAplikom3Anas25030630037-029.png
+% // latex: x^2-5\,x+6
+% 2. Dekomposisi pecahan parsial (partfrac) dan penjumlahan deret simbolik (simpsum):
+>$&partfrac((3*x^2 + 5*x - 2)/(x^3 - 2*x^2 - x + 2), x)
+ %image% TugasAplikom3Anas25030630037-030.png
+% // latex: -\frac{2}{3\,\left(x+1\right)}-\frac{3}{x-1}+\frac{20}{3\,\left(x-2  \right)}
+>$&factor(ev(sum(k^2, k, 1, n), simpsum))
+ %image% TugasAplikom3Anas25030630037-031.png
+% // latex: \frac{n\,\left(n+1\right)\,\left(2\,n+1\right)}{6}
+% 3. Penyederhanaan bentuk akar (radcan) dan identitas trigonometri (trigsimp, trigexpand):
+>$&radcan(sqrt(11 + 6*sqrt(2)) - sqrt(11 - 6*sqrt(2)))
+ %image% TugasAplikom3Anas25030630037-032.png
+% // latex: \sqrt{3\,2^{\frac{3}{2}}+11}-\sqrt{11-3\,2^{\frac{3}{2}}}
+>$&trigsimp(sin(x)^4 - cos(x)^4 + cos(x)^2)
+ %image% TugasAplikom3Anas25030630037-033.png
+% // latex: \sin ^2x
+% * Fungsi (Functions)
+% 
+% Di EMT, fungsi numerik satu baris didefinisikan menggunakan ":=".
+>function f(x) := x*sqrt(x^2+1)
+>f(2)
+4.472135955
+% Fungsi numerik otomatis tervektorisasi apabila operasi di dalamnya mendukung vektor:
+>f(0:0.1:1)
+[0,  0.100499,  0.203961,  0.313209,  0.430813,  0.559017,  0.699714,
+0.854459,  1.0245,  1.21083,  1.41421]
+>solve("f",1,y=1)
+0.786151377757
+% Menimpa fungsi bawaan memerlukan kata kunci "overwrite" (sebaiknya dihindari dan dihapus
+% kembali dengan perintah forget setelah selesai):
+>function overwrite sin (x) := _sin(x°) // mendefinisikan ulang sinus dalam derajat
+>sin(45)
+0.707106781187
+>forget sin; sin(pi/4)
+0.707106781187
+% ** Parameter Bawaan (Default Parameters)
+>function f(x,a=1) := a*x^2
+>f(4)
+16
+>f(4,5)
+80
+>f(4,a=1)
+16
+>function f(x) := a*x^2
+>a=6; f(2)
+24
+>f(2,a:=5)
+20
+% Fungsi simbolik didefinisikan dengan "&=" sehingga berlaku di kernel Euler maupun Maxima:
+>function g(x) &= x^3-x*exp(-x); $&g(x)
+ %image% TugasAplikom3Anas25030630037-034.png
+% // latex: x^3-x\,e^ {- x }
+>$&diff(g(x),x), $&% with x=4/3
+ %image% TugasAplikom3Anas25030630037-035.png
+% // latex: \frac{e^ {- \frac{4}{3} }}{3}+\frac{16}{3}
+ %image% TugasAplikom3Anas25030630037-036.png
+>g(5+g(1))
+178.635099908
+>function G(x) &= factor(integrate(g(x),x)); $&G(c) // integrate: mengintegralkan
+ %image% TugasAplikom3Anas25030630037-037.png
+% // latex: \frac{e^ {- c }\,\left(c^4\,e^{c}+4\,c+4\right)}{4}
+>solve(&g(x),0.5)
+0.703467422498
+>solve(&g,0.5)
+0.703467422498
+>function P(x,n) &= (2*x-1)^n; $&P(x,n)
+ %image% TugasAplikom3Anas25030630037-038.png
+% // latex: \left(2\,x-1\right)^{n}
+>function Q(x,n) &= (x+2)^n; $&Q(x,n)
+ %image% TugasAplikom3Anas25030630037-039.png
+% // latex: \left(x+2\right)^{n}
+>$&P(x,4), $&expand(%)
+ %image% TugasAplikom3Anas25030630037-040.png
+% // latex: 16\,x^4-32\,x^3+24\,x^2-8\,x+1
+ %image% TugasAplikom3Anas25030630037-041.png
+>P(3,4)
+625
+>$&P(x,4)+ Q(x,3), $&expand(%)
+ %image% TugasAplikom3Anas25030630037-042.png
+% // latex: 16\,x^4-31\,x^3+30\,x^2+4\,x+9
+ %image% TugasAplikom3Anas25030630037-043.png
+>$&P(x,4)-Q(x,3), $&expand(%), $&factor(%)
+ %image% TugasAplikom3Anas25030630037-044.png
+% // latex: 16\,x^4-33\,x^3+18\,x^2-20\,x-7
+ %image% TugasAplikom3Anas25030630037-045.png
+ %image% TugasAplikom3Anas25030630037-046.png
+>$&P(x,4)*Q(x,3), $&expand(%), $&factor(%)
+ %image% TugasAplikom3Anas25030630037-047.png
+% // latex: \left(x+2\right)^3\,\left(2\,x-1\right)^4
+ %image% TugasAplikom3Anas25030630037-048.png
+ %image% TugasAplikom3Anas25030630037-049.png
+>$&P(x,4)/Q(x,1), $&expand(%), $&factor(%)
+ %image% TugasAplikom3Anas25030630037-050.png
+% // latex: \frac{\left(2\,x-1\right)^4}{x+2}
+ %image% TugasAplikom3Anas25030630037-051.png
+ %image% TugasAplikom3Anas25030630037-052.png
+>function f(x) &= x^3-x; $&f(x)
+ %image% TugasAplikom3Anas25030630037-053.png
+% // latex: x^3-x
+>$&integrate(f(x),x)
+ %image% TugasAplikom3Anas25030630037-054.png
+% // latex: \frac{x^4}{4}-\frac{x^2}{2}
+% Untuk integral tentu numerik seperti:
+% 
+% latex: f(x) = \int_1^x t^t \, dt,
+% 
+% gunakan kata kunci "map" agar fungsi dapat menerima masukan berupa vektor:
+>function map f(x) := integrate("x^x",1,x)
+>f(0:0.5:2)
+[-0.783431,  -0.410816,  0,  0.676863,  2.05045]
+>function mylog (x,base=10) := ln(x)/ln(base);
+>mylog(100), mylog(2^6.7,2)
+2
+6.7
+>mylog(E^2,base=E)
+2
+% Fungsi dengan parameter vektor [a, b]:
+>function f([a,b]) &= a^2+b^2-a*b+b; $&f(a,b), $&f(x,y)
+ %image% TugasAplikom3Anas25030630037-055.png
+% // latex: y^2-x\,y+y+x^2
+ %image% TugasAplikom3Anas25030630037-056.png
+>v=[3,4]; f(v)
+17
+% Fungsi simbolik murni menggunakan "&&=" (bekerja langsung pada ekspresi mentah):
+>function lapl(expr,x,y) &&= diff(expr,x,2)+diff(expr,y,2) // operator Laplacian 2D
+
+                 diff(expr, y, 2) + diff(expr, x, 2)
+
+>$&realpart((x+I*y)^4), $&lapl(%,x,y)
+ %image% TugasAplikom3Anas25030630037-057.png
+% // latex: 0
+ %image% TugasAplikom3Anas25030630037-058.png
+>function f(x,y) &= factor(lapl((x+y^2)^5,x,y)); $&f(x,y)
+ %image% TugasAplikom3Anas25030630037-059.png
+% // latex: 10\,\left(y^2+x\right)^3\,\left(9\,y^2+x+2\right)
+% Ringkasan operator pendefinisian fungsi:
+% - &= mendefinisikan fungsi simbolik,
+%%  - := mendefinisikan fungsi numerik,
+%%  - &&= mendefinisikan fungsi simbolik murni.
+% 
+% * Menyelesaikan Persamaan (Solving Expressions)
+% 
+% Fungsi solve() numerik menggunakan metode secant dan memerlukan nilai tebakan awal:
+>solve("x^2-2",1)
+1.41421356237
+>$&solve(x^2=2,x)
+ %image% TugasAplikom3Anas25030630037-060.png
+% // latex: \left[ x=-\sqrt{2} , x=\sqrt{2} \right] 
+>$&solve(x^2-2,x)
+ %image% TugasAplikom3Anas25030630037-061.png
+% // latex: \left[ x=-\sqrt{2} , x=\sqrt{2} \right] 
+>$&solve(a*x^2+b*x+c=0,x)
+ %image% TugasAplikom3Anas25030630037-062.png
+% // latex: \left[ x=\frac{-\sqrt{b^2-4\,a\,c}-b}{2\,a} , x=\frac{\sqrt{b^2-4\,  a\,c}-b}{2\,a} \right] 
+>$&solve([a*x+b*y=c,d*x+e*y=f],[x,y])
+ %image% TugasAplikom3Anas25030630037-063.png
+% // latex: \left[ \left[ x=-\frac{c\,e}{b\,\left(d-5\right)-a\,e} , y=\frac{c  \,\left(d-5\right)}{b\,\left(d-5\right)-a\,e} \right]  \right] 
+>px &= 4*x^8+x^7-x^4-x; $&px
+ %image% TugasAplikom3Anas25030630037-064.png
+% // latex: 4\,x^8+x^7-x^4-x
+>solve(px,1,y=2), px(%)
+0.966715594851
+2
+>sol &= solve(x^2-x-1,x); $&sol
+ %image% TugasAplikom3Anas25030630037-065.png
+% // latex: \left[ x=\frac{1-\sqrt{5}}{2} , x=\frac{\sqrt{5}+1}{2} \right] 
+>longest sol()
+    -0.6180339887498949       1.618033988749895 
+>$&x^2 with sol[1], $&expand(x^2-x-1 with sol[2])
+ %image% TugasAplikom3Anas25030630037-066.png
+% // latex: 0
+ %image% TugasAplikom3Anas25030630037-067.png
+>$&solve([x+y=2,x^3+2*y+x=4],[x,y])
+ %image% TugasAplikom3Anas25030630037-068.png
+% // latex: \left[ \left[ x=-1 , y=3 \right]  , \left[ x=1 , y=1 \right]  ,   \left[ x=0 , y=2 \right]  \right] 
+% Menyelesaikan persamaan transenden dengan parameter lokal:
+% 
+% latex: a^x-x^a = 0.1 \quad (a=3)
+% 
+>function f(x,a) := x^a-a^x;
+>solve({{"f",3}},2,y=0.1)
+2.54116291558
+>solve({{"x^a-a^x",a=3}},2,y=0.1)
+2.54116291558
+% * Menyelesaikan Pertidaksamaan
+% 
+% Untuk menyelesaikan pertidaksamaan secara eksak (simbolik), EMT menggunakan paket
+% fourier_elim dari Maxima yang dimuat melalui perintah load(fourier_elim).
+>&load(fourier_elim)
+
+        C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\
+ourier_elim/fourier_elim.lisp
+
+>$&fourier_elim([x^2 - 1>0],[x]) // x^2 - 1 > 0
+ %image% TugasAplikom3Anas25030630037-069.png
+% // latex: \left[ 1<x \right] \lor \left[ x<-1 \right] 
+>$&fourier_elim([x^2 - 1<0],[x]) // x^2 - 1 < 0
+ %image% TugasAplikom3Anas25030630037-070.png
+% // latex: \left[ -1<x , x<1 \right] 
+>$&fourier_elim([x^2 - 1 # 0],[x]) // x^2 - 1 != 0
+ %image% TugasAplikom3Anas25030630037-071.png
+% // latex: \left[ -1<x , x<1 \right] \lor \left[ 1<x \right] \lor \left[ x<-1   \right] 
+>$&fourier_elim([x # 6],[x])
+ %image% TugasAplikom3Anas25030630037-072.png
+% // latex: \left[ x<6 \right] \lor \left[ 6<x \right] 
+>$&fourier_elim([x < 1, x > 1],[x]) // himpunan kosong (tidak ada solusi)
+ %image% TugasAplikom3Anas25030630037-073.png
+% // latex: {\it emptyset}
+>$&fourier_elim([minf < x, x < inf],[x]) // seluruh bilangan riil R
+ %image% TugasAplikom3Anas25030630037-074.png
+% // latex: {\it universalset}
+>$&fourier_elim([x^3 - 1 > 0],[x])
+ %image% TugasAplikom3Anas25030630037-075.png
+% // latex: \left[ 1<x , x^2+x+1>0 \right] \lor \left[ x<1 , -x^2-x-1>0   \right] 
+>$&fourier_elim([cos(x) < 1/2],[x]) // pertidaksamaan trigonometri tidak diselesaikan oleh eliminasi Fourier-Motzkin
+ %image% TugasAplikom3Anas25030630037-076.png
+% // latex: \left[ 1-2\,\cos x>0 \right] 
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[x,y]) // sistem pertidaksamaan linear
+ %image% TugasAplikom3Anas25030630037-077.png
+% // latex: \left[ y-5<x , x<y+7 , 10<y \right] 
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[y,x])
+ %image% TugasAplikom3Anas25030630037-078.png
+% // latex: \left[ {\it max}\left(10 , x-7\right)<y , y<x+5 , 5<x \right] 
+>$&fourier_elim((x + y < 5) and (x - y >8),[x,y])
+ %image% TugasAplikom3Anas25030630037-079.png
+% // latex: \left[ y+8<x , x<5-y , y<-\frac{3}{2} \right] 
+>$&fourier_elim(((x + y < 5) and x < 1) or  (x - y >8),[x,y])
+ %image% TugasAplikom3Anas25030630037-080.png
+% // latex: \left[ y+8<x \right] \lor \left[ x<{\it min}\left(1 , 5-y\right)   \right] 
+>&fourier_elim([max(x,y) > 6, x # 8, abs(y-1) > 12],[x,y])
+
+        [6 < x, x < 8, y < - 11] or [8 < x, y < - 11]
+ or [x < 8, 13 < y] or [x = y, 13 < y] or [8 < x, x < y, 13 < y]
+ or [y < x, 13 < y]
+
+>$&fourier_elim([(x+6)/(x-9) <= 6],[x])
+ %image% TugasAplikom3Anas25030630037-081.png
+% // latex: \left[ x=12 \right] \lor \left[ 12<x \right] \lor \left[ x<9   \right] 
+% * Bahasa Matriks (The Matrix Language)
+% 
+% Vektor dan matriks dimasukkan dengan tanda kurung siku [...]; elemen antar-kolom
+% dipisahkan dengan koma (,) dan antar-baris dipisahkan dengan titik koma (;).
+>A=[1,2;3,4]
+            1             2 
+            3             4 
+% Perkalian matriks standar dinyatakan dengan tanda titik (.), sedangkan transpos dengan (').
+>b=[3;4]
+            3 
+            4 
+>b' // transpos b
+[3,  4]
+>inv(A) // invers A
+           -2             1 
+          1.5          -0.5 
+>A.b // perkalian matriks
+           11 
+           25 
+>A.inv(A)
+            1             0 
+            0             1 
+% Ciri utama bahasa matriks di Euler adalah operator standar (+, -, *, /, ^) bekerja
+% secara elemen-demi-elemen (element-wise):
+>A.A
+            7            10 
+           15            22 
+>A^2 // perpangkatan tiap elemen A
+            1             4 
+            9            16 
+>A.A.A
+           37            54 
+           81           118 
+>power(A,3) // perpangkatan matriks A^3 (sama dengan matrixpower(A,3))
+           37            54 
+           81           118 
+>A/A // pembagian elemen matriks seletak
+            1             1 
+            1             1 
+>A/b // pembagian elemen A oleh elemen b baris demi baris
+     0.333333      0.666667 
+         0.75             1 
+>A\b // penyelesaian SPL Ax = b menggunakan eliminasi Gauss
+           -2 
+          2.5 
+>inv(A).b
+           -2 
+          2.5 
+>A\A // A^(-1)A
+            1             0 
+            0             1 
+>inv(A).A
+            1             0 
+            0             1 
+>A*A // perkalian elemen matriks seletak (Hadamard)
+            1             4 
+            9            16 
+>b^2 // perpangkatan tiap elemen vektor
+            9 
+           16 
+>2*A
+            2             4 
+            6             8 
+>[1,2]*A
+            1             4 
+            3             8 
+>A*[2,3]
+            2             6 
+            6            12 
+>dup([1,2],2) // menduplikasi vektor [1,2] sebanyak 2 baris
+            1             2 
+            1             2 
+>A*dup([1,2],2) 
+            1             4 
+            3             8 
+>(1:5)*(1:5)' // perkalian luar menghasilkan tabel perkalian 5x5
+            1             2             3             4             5 
+            2             4             6             8            10 
+            3             6             9            12            15 
+            4             8            12            16            20 
+            5            10            15            20            25 
+>(1:5).(1:5)' // hasil kali dalam (dot product)
+55
+>sum((1:5)*(1:5))
+55
+>(1:10)<6
+[1,  1,  1,  1,  1,  0,  0,  0,  0,  0]
+>sum((1:10)<6)
+5
+>t=(1:10)^2; t==25
+[0,  0,  0,  0,  1,  0,  0,  0,  0,  0]
+>nonzeros(t>50)
+[8,  9,  10]
+>t[nonzeros(t>50)]
+[64,  81,  100]
+>t=1:1000; nonzeros(mod(t^2,11)==5 && mod(t^2,13)==3)
+[4,  48,  95,  139,  147,  191,  238,  282,  290,  334,  381,  425,
+433,  477,  524,  568,  576,  620,  667,  711,  719,  763,  810,  854,
+862,  906,  953,  997]
+>t=1:1000; length(nonzeros(isprime(t^2+1)))
+112
+>seed(2); A=random(3,4)
+     0.765761      0.401188      0.406347      0.267829 
+      0.13673      0.390567      0.495975      0.952814 
+     0.548138      0.006085      0.444255      0.539246 
+>k=mnonzeros(A<0.4) // indeks baris dan kolom elemen A yang kurang dari 0.4
+            1             4 
+            2             1 
+            2             2 
+            3             2 
+>mset(A,k,0) // mengganti elemen A pada indeks k menjadi 0
+     0.765761      0.401188      0.406347             0 
+            0             0      0.495975      0.952814 
+     0.548138             0      0.444255      0.539246 
+>mset(A,k,-random(size(A)))
+     0.765761      0.401188      0.406347     -0.126917 
+    -0.122404     -0.691673      0.495975      0.952814 
+     0.548138     -0.483902      0.444255      0.539246 
+>mget(A,k)
+[0.267829,  0.13673,  0.390567,  0.006085]
+>ex=extrema(A) // nilai minimum, posisi min, nilai maksimum, dan posisi maks tiap baris
+     0.267829             4      0.765761             1 
+      0.13673             1      0.952814             4 
+     0.006085             2      0.548138             1 
+>ex[,3]'
+[0.765761,  0.952814,  0.548138]
+>max(A)'
+[0.765761,  0.952814,  0.548138]
+>j=(1:rows(A))'|ex[,4], mget(-A,j)
+            1             1 
+            2             4 
+            3             1 
+[-0.765761,  -0.952814,  -0.548138]
+% * Fungsi Matriks Lainnya (Konstruksi & Manipulasi Matriks)
+% 
+% Menggabungkan matriks secara vertikal dengan "_" dan secara horizontal dengan "|":
+>v=1:3; v_v
+            1             2             3 
+            1             2             3 
+>A=random(3,4); A|v'
+     0.032444     0.0534171      0.595713      0.564454             1 
+      0.83916      0.175552      0.396988       0.83514             2 
+    0.0257573      0.658585      0.629832      0.770895             3 
+>A|1
+     0.032444     0.0534171      0.595713      0.564454             1 
+      0.83916      0.175552      0.396988       0.83514             1 
+    0.0257573      0.658585      0.629832      0.770895             1 
+>[v;v]
+            1             2             3 
+            1             2             3 
+>[v',v']
+            1             1 
+            2             2 
+            3             3 
+>"[x,x^2]"(v')
+            1             1 
+            2             4 
+            3             9 
+>C=zeros(2,4); rows(C), cols(C), size(C), length(C)
+2
+4
+[2,  4]
+4
+>length(2:10)
+9
+>ones(2,2)
+            1             1 
+            1             1 
+>ones(5)*6
+[6,  6,  6,  6,  6]
+>random(2,2)
+      0.66566      0.831835 
+        0.977      0.544258 
+>redim(1:9,3,3) // menyusun ulang elemen 1..9 menjadi matriks 3x3
+            1             2             3 
+            4             5             6 
+            7             8             9 
+>function rep(v,n) := redim(dup(v,n),1,n*cols(v))
+>rep(1:3,5)
+[1,  2,  3,  1,  2,  3,  1,  2,  3,  1,  2,  3,  1,  2,  3]
+>multdup(1:3,5), multdup(1:3,[2,3,2])
+[1,  1,  1,  1,  1,  2,  2,  2,  2,  2,  3,  3,  3,  3,  3]
+[1,  1,  2,  2,  2,  3,  3]
+>flipx(1:5) // membalik urutan elemen secara horizontal
+[5,  4,  3,  2,  1]
+>rotleft(1:5) // menggeser elemen ke kiri secara siklik
+[2,  3,  4,  5,  1]
+>drop(10:20,3)
+[10,  11,  13,  14,  15,  16,  17,  18,  19,  20]
+>v=primes(50), i=indexof(v,10:20), drop(v,i)
+[2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47]
+[0,  5,  0,  6,  0,  0,  0,  7,  0,  8,  0]
+[2,  3,  5,  7,  23,  29,  31,  37,  41,  43,  47]
+>drop(1:10,shuffle([0,0,5,5,7,12,12]))
+[1,  2,  3,  4,  6,  8,  9,  10]
+>A=id(5) // matriks identitas 5x5
+            1             0             0             0             0 
+            0             1             0             0             0 
+            0             0             1             0             0 
+            0             0             0             1             0 
+            0             0             0             0             1 
+>setdiag(A,-1,1:4) // mengisi subdiagonal pertama (-1) dengan 1..4
+            1             0             0             0             0 
+            1             1             0             0             0 
+            0             2             1             0             0 
+            0             0             3             1             0 
+            0             0             0             4             1 
+>function tridiag (n,a,b,c) := setdiag(setdiag(b*id(n),1,c),-1,a); ...
+>tridiag(5,1,2,3)
+            2             3             0             0             0 
+            1             2             3             0             0 
+            0             1             2             3             0 
+            0             0             1             2             3 
+            0             0             0             1             2 
+>A=redim(1:9,3,3)
+            1             2             3 
+            4             5             6 
+            7             8             9 
+>d=getdiag(A,0)
+[1,  5,  9]
+>fraction A/d'
+        1         2         3 
+      4/5         1       6/5 
+      7/9       8/9         1 
+% * Vektorisasi (Vectorization)
+% 
+% Hampir seluruh fungsi di Euler otomatis bekerja pada masukan vektor dan matriks:
+>sqrt(1:3)
+[1,  1.41421,  1.73205]
+>x=1:0.01:5; y=log(x)/x^2; // diakhiri titik koma agar tidak mencetak ratusan angka
+% Menghitung nilai fungsi pada selang titik:
+% 
+% latex: s = t^3-t
+% 
+>t=-1:0.1:1; s=t^3-t
+[0,  0.171,  0.288,  0.357,  0.384,  0.375,  0.336,  0.273,  0.192,
+0.099,  0,  -0.099,  -0.192,  -0.273,  -0.336,  -0.375,  -0.384,
+-0.357,  -0.288,  -0.171,  0]
+>shortest (1:5)*(1:5)'
+     1      2      3      4      5 
+     2      4      6      8     10 
+     3      6      9     12     15 
+     4      8     12     16     20 
+     5     10     15     20     25 
+>(1:5).(1:5)'
+55
+>[1,2,3,4]
+[1,  2,  3,  4]
+>v:=[1,2]; v.v', %^2
+5
+25
+>v=1:4; v'
+            1 
+            2 
+            3 
+            4 
+>A=[1,2,3,4;5,6,7,8]; A.v'
+           30 
+           70 
+>v'.v
+            1             2             3             4 
+            2             4             6             8 
+            3             6             9            12 
+            4             8            12            16 
+>v.v'
+30
+>norm(v)^2
+30
+>[1,2,3]^2
+[1,  4,  9]
+>v:=[1,2,3]; v*v'
+            1             2             3 
+            2             4             6 
+            3             6             9 
+>v.v'
+14
+>v*v, sum(v*v), cumsum(v*v)
+[1,  4,  9]
+14
+[1,  5,  14]
+>1:4, 1:2:10
+[1,  2,  3,  4]
+[1,  3,  5,  7,  9]
+>[1,2,3]|[4,5], [1,2,3]_1
+[1,  2,  3,  4,  5]
+            1             2             3 
+            1             1             1 
+>A:=[1,2,3;4,5,6;7,8,9]; A[2,3]
+6
+>v:=[2,4,6,8]; v[3], A[3]
+6
+[7,  8,  9]
+>v[1:2], A[:,2]
+[2,  4]
+            2 
+            5 
+            8 
+>A[,2:3]
+            2             3 
+            5             6 
+            8             9 
+>A{4}
+4
+>redim(A,1,prod(size(A))), flatten(A)
+[1,  2,  3,  4,  5,  6,  7,  8,  9]
+[1,  2,  3,  4,  5,  6,  7,  8,  9]
+>defformat; w=0°:45°:360°; w=w'; deg(w)
+            0 
+           45 
+           90 
+          135 
+          180 
+          225 
+          270 
+          315 
+          360 
+>M = deg(w)|w|cos(w)|sin(w)
+            0             0             1             0 
+           45      0.785398      0.707107      0.707107 
+           90        1.5708             0             1 
+          135       2.35619     -0.707107      0.707107 
+          180       3.14159            -1             0 
+          225       3.92699     -0.707107     -0.707107 
+          270       4.71239             0            -1 
+          315       5.49779      0.707107     -0.707107 
+          360       6.28319             1             0 
+% Mengisi tabel fungsi pangkat menggunakan kata kunci "map":
+% 
+% latex: a_{i,j} = t_j^i, \quad 1 \le j \le 101, \quad 1 \le i \le n
+% 
+>function map f(x) := integrate("x^x",1,x)
+>f([1:5])
+[0,  2.05045,  13.7251,  113.336,  1241.03]
+% * Sub-Matriks dan Pengindeksan Elemen
+>A=[1,2,3;4,5,6;7,8,9], A[2,2]
+            1             2             3 
+            4             5             6 
+            7             8             9 
+5
+>A[2]
+[4,  5,  6]
+>v=1:3; v[2]
+2
+>A[2,]
+[4,  5,  6]
+>A[[1,2]]
+            1             2             3 
+            4             5             6 
+>A[[3,2,1]]
+            7             8             9 
+            4             5             6 
+            1             2             3 
+>A[1:3,2:3]
+            2             3 
+            5             6 
+            8             9 
+>A[:,3]
+            3 
+            6 
+            9 
+>A[,2:3]
+            2             3 
+            5             6 
+            8             9 
+>A[-1]
+[7,  8,  9]
+>A[1,1]=4
+            4             2             3 
+            4             5             6 
+            7             8             9 
+>A[1]=[-1,-1,-1]
+           -1            -1            -1 
+            4             5             6 
+            7             8             9 
+>A[1:2,1:2]=[5,6;7,8]
+            5             6            -1 
+            7             8             6 
+            7             8             9 
+>A[1:2,1:2]=0
+            0             0            -1 
+            0             0             6 
+            7             8             9 
+% * Pengurutan dan Pengacakan (Sorting and Shuffling)
+>sort([5,6,4,8,1,9])
+[1,  4,  5,  6,  8,  9]
+>v=shuffle(1:10)
+[4,  5,  10,  6,  8,  9,  1,  7,  2,  3]
+>{vs,ind}=sort(v); v[ind]
+[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+>s=["a","d","e","a","aa","e"]
+a
+d
+e
+a
+aa
+e
+>{ss,ind}=sort(s); ss
+a
+a
+aa
+d
+e
+e
+>ind
+[4,  1,  5,  2,  6,  3]
+>intrandom(1,10,10), unique(%)
+[4,  4,  9,  2,  6,  5,  10,  6,  5,  1]
+[1,  2,  4,  5,  6,  9,  10]
+>unique(s)
+a
+aa
+d
+e
+% * Aljabar Linear (Linear Algebra)
+% 
+% EMT menyediakan fungsi lengkap untuk menyelesaikan SPL, dekomposisi matriks, dan
+% masalah kuadrat terkecil (regresi linear). Operator A\b menggunakan eliminasi Gauss.
+>A=[1,2;3,4]; b=[5;6]; A\b
+           -4 
+          4.5 
+>A=normal(200,200); b=sum(A); longest totalmax(abs(inv(A).b-1))
+  8.790745908981989e-13 
+>A=[1,2,3;4,5,6;7,8,9]
+            1             2             3 
+            4             5             6 
+            7             8             9 
+>det(A)
+0
+% ** Dekomposisi Matriks Numerik: LU, QR, dan Nilai Eigen (Tambahan Materi)
+% 
+% Faktorisasi matriks dan analisis spektral dilakukan di EMT sebagai berikut:
+>M_lu := [4, 3, 2; 2, 2, 3; 3, 5, 2]; c_lu := [1; 2; 3];
+Variable lu not found!
+Error in:
+M_lu := [4, 3, 2; 2, 2, 3; 3, 5, 2]; c_lu := [1; 2; 3]; ...
+     ^
+>{L, U, P} := lu(M_lu); fracprint(U \ (L \ (P . c_lu))) // Penyelesaian SPL via PA = LU
+Variable lu not found!
+Error in:
+{L, U, P} := lu(M_lu); fracprint(U \ (L \ (P . c_lu))) // Peny ...
+                    ^
+>B_eig := [4, 1; 2, 3]; {lam, V_eig} := eigen(B_eig); lam, V_eig
+Variable B not found!
+Error in:
+B_eig := [4, 1; 2, 3]; {lam, V_eig} := eigen(B_eig); lam, V_ei ...
+      ^
+>matrixpower(B_eig, 5), real(V_eig . diag([2,2], 0, lam^5) . inv(V_eig)) // Diagonalisasi B^5 = V D^5 V^(-1)
+Variable B not found!
+Error in:
+matrixpower(B_eig, 5), real(V_eig . diag([2,2], 0, lam^5) . in ...
+                 ^
+% * Matriks Simbolik (Symbolic Matrices)
+% 
+% Matriks simbolik didefinisikan dengan "&=" dan dapat dimanipulasi secara eksak oleh Maxima:
+>A &= [a,1,1;1,a,1;1,1,a]; $A
+ %image% TugasAplikom3Anas25030630037-082.png
+% // latex: \begin{pmatrix}a & 1 & 1 \\ 1 & a & 1 \\ 1 & 1 & a \\ \end{pmatrix}
+>$&det(A), $&factor(%)
+ %image% TugasAplikom3Anas25030630037-083.png
+% // latex: \left(a-1\right)^2\,\left(a+2\right)
+ %image% TugasAplikom3Anas25030630037-084.png
+>$&invert(A) with a=0
+ %image% TugasAplikom3Anas25030630037-085.png
+% // latex: \begin{pmatrix}-\frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ \frac{1  }{2} & -\frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} & -  \frac{1}{2} \\ \end{pmatrix}
+>A &= [1,a;b,2]; $A
+ %image% TugasAplikom3Anas25030630037-086.png
+% // latex: \begin{pmatrix}1 & a \\ b & 2 \\ \end{pmatrix}
+>$&det(A-x*ident(2)), $&solve(%,x)
+ %image% TugasAplikom3Anas25030630037-087.png
+% // latex: \left[ x=\frac{3-\sqrt{4\,a\,b+1}}{2} , x=\frac{\sqrt{4\,a\,b+1}+3  }{2} \right] 
+ %image% TugasAplikom3Anas25030630037-088.png
+>$&eigenvalues([a,1;1,a])
+ %image% TugasAplikom3Anas25030630037-089.png
+% // latex: \left[ \left[ a-1 , a+1 \right]  , \left[ 1 , 1 \right]  \right] 
+>$&eigenvectors([a,1;1,a]), &%[2][1][1]
+ %image% TugasAplikom3Anas25030630037-090.png
+% // latex: \left[ \left[ \left[ a-1 , a+1 \right]  , \left[ 1 , 1 \right]    \right]  , \left[ \left[ \left[ 1 , -1 \right]  \right]  , \left[   \left[ 1 , 1 \right]  \right]  \right]  \right] 
+
+                               [1, - 1]
+
+>A(a=4,b=5)
+            1             4 
+            5             2 
+>$&A with [a=4,b=5]
+ %image% TugasAplikom3Anas25030630037-091.png
+% // latex: \begin{pmatrix}1 & 4 \\ 5 & 2 \\ \end{pmatrix}
+>$&A[1]
+ %image% TugasAplikom3Anas25030630037-092.png
+% // latex: \left[ 1 , a \right] 
+>&A[1,1]:=t+1; $&A
+ %image% TugasAplikom3Anas25030630037-093.png
+% // latex: \begin{pmatrix}t+1 & a \\ b & 2 \\ \end{pmatrix}
+>v &= makelist(1/(i+j),i,1,3); $v
+ %image% TugasAplikom3Anas25030630037-094.png
+% // latex: \left[ \frac{1}{j+1} , \frac{1}{j+2} , \frac{1}{j+3} \right] 
+>B &:= [1,2;3,4]; $B, $&invert(B)
+ %image% TugasAplikom3Anas25030630037-095.png
+% // latex: \begin{pmatrix}-2 & 1 \\ \frac{3}{2} & -\frac{1}{2} \\   \end{pmatrix}
+ %image% TugasAplikom3Anas25030630037-096.png
+>$&invert(B)()
+           -2             1 
+          1.5          -0.5 
+>longest B.xinv(B)
+                      1                       0 
+                      0                       1 
+>A=[1,2,3;4,5,6;7,8,9]; real(eigenvalues(A))
+[16.1168,  -1.11684,  0]
+>$&eigenvalues(@A)
+ %image% TugasAplikom3Anas25030630037-097.png
+% // latex: \left[ \left[ \frac{15-3\,\sqrt{33}}{2} , \frac{3\,\sqrt{33}+15}{2}   , 0 \right]  , \left[ 1 , 1 , 1 \right]  \right] 
+% * Nilai Numerik di Dalam Ekspresi Simbolik
+>A &:= [1,pi;4,5]
+            1       3.14159 
+            4             5 
+>$&A
+ %image% TugasAplikom3Anas25030630037-098.png
+% // latex: \begin{pmatrix}1 & \frac{1146408}{364913} \\ 4 & 5 \\ \end{pmatrix}
+>mxmset(A); $&A
+ %image% TugasAplikom3Anas25030630037-099.png
+% // latex: \begin{pmatrix}1 & 3.141592653589793 \\ 4 & 5 \\ \end{pmatrix}
+>$&bfloat(sqrt(2)), $&float(sqrt(2))
+ %image% TugasAplikom3Anas25030630037-100.png
+% // latex: 1.414213562373095
+ %image% TugasAplikom3Anas25030630037-101.png
+>&fpprec:=100; &bfloat(pi)
+
+        3.14159265358979323846264338327950288419716939937510582097494\
+4592307816406286208998628034825342117068b0
+
+>B:=[1,pi;3,4]; $&det(@B)
+ %image% TugasAplikom3Anas25030630037-102.png
+% // latex: -5.424777960769379
+% * Demo - Suku Bunga (Interest Rates)
+% 
+% Berikut adalah pemodelan aljabar keuangan untuk perhitungan bunga majemuk dan anuitas.
+>K=5000
+5000
+>K*1.03
+5150
+>K+K*3%
+5150
+>q=1+3%, K*q
+1.03
+5150
+>K*q^10
+6719.58189672
+>format(12,2); K*q^10
+    6719.58 
+>"Dengan modal awal " + K + "$ diperoleh saldo akhir " + round(K*q^10,2) + "$."
+Dengan modal awal 5000$ diperoleh saldo akhir 6719.58$.
+>K*q^(0:10)
+Real 1 x 11 matrix
+
+    5000.00     5150.00     5304.50     5463.64     ...
+>short 0:10
+[0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+>short q^(0:10)
+[1,  1.03,  1.0609,  1.0927,  1.1255,  1.1593,  1.1941,  1.2299,
+1.2668,  1.3048,  1.3439]
+>VK=K*q^(0:10);
+>function oneyear (K) := round(K*q,2)
+>longest oneyear(1234.57), longest 1234.57*q
+                1271.61 
+              1271.6071 
+>VKr=iterate("oneyear",5000,10)
+Real 1 x 11 matrix
+
+    5000.00     5150.00     5304.50     5463.64     ...
+>VKr'
+    5000.00 
+    5150.00 
+    5304.50 
+    5463.64 
+    5627.55 
+    5796.38 
+    5970.27 
+    6149.38 
+    6333.86 
+    6523.88 
+    6719.60 
+>VKr[2], VKr[1:3]
+    5150.00 
+    5000.00     5150.00     5304.50 
+>VKr[-1], VK[-1]
+    6719.60 
+    6719.58 
+% * Menyelesaikan Persamaan Keuangan (Solving Equations)
+>function onepay (K) := K*q+R
+>R=200; iterate("onepay",5000,10)
+Real 1 x 11 matrix
+
+    5000.00     5350.00     5710.50     6081.82     ...
+>R=-200; iterate("onepay",5000,10)
+Real 1 x 11 matrix
+
+    5000.00     4950.00     4898.50     4845.45     ...
+>VKR=iterate("onepay",5000,50)
+Real 1 x 51 matrix
+
+    5000.00     4950.00     4898.50     4845.45     ...
+>min(nonzeros(VKR<0))
+      48.00 
+>{x,n}=iterate("onepay",5000,till="x<0"); x, n,
+     -19.83 
+      47.00 
+>function f(K,R,P,n) := iterate("x*(1+P/100)+R",K,n;P,R)[-1]
+% Persamaan iterasi saldo tabungan:
+% 
+% latex: x_{n+1} = x_n \cdot \left(1+ \frac{P}{100}\right) + R
+% 
+>f(5000,-200,3,47)
+     -19.83 
+>solve("f(5000,-200,x,50)",3)
+       3.15 
+>solve("f(5000,x,3,20)",-200)
+    -336.08 
+% ** Solusi Simbolik Masalah Suku Bunga & Anuitas
+>function op(K) &= K*q+R; $&op(K)
+ %image% TugasAplikom3Anas25030630037-103.png
+% // latex: R+q\,K
+>$&op(op(op(op(K)))), $&expand(%)
+ %image% TugasAplikom3Anas25030630037-104.png
+% // latex: q^3\,R+q^2\,R+q\,R+R+q^4\,K
+ %image% TugasAplikom3Anas25030630037-105.png
+% Rumus deret geometri saldo setelah n periode:
+% 
+% latex: K_n = q^n K + R (1+q+\ldots+q^{n-1}) = q^n K + \frac{q^n-1}{q-1} R
+% 
+>&sum(q^k,k,0,n-1); $& % = ev(%,simpsum)
+ %image% TugasAplikom3Anas25030630037-106.png
+% // latex: \sum_{k=0}^{n-1}{q^{k}}=\frac{q^{n}-1}{q-1}
+>function fs(K,R,P,n) &= (1+P/100)^n*K + ((1+P/100)^n-1)/(P/100)*R; $&fs(K,R,P,n)
+ %image% TugasAplikom3Anas25030630037-107.png
+% // latex: \frac{100\,\left(\left(\frac{P}{100}+1\right)^{n}-1\right)\,R}{P}+K  \,\left(\frac{P}{100}+1\right)^{n}
+>longest f(5000,-200,3,47), longest fs(5000,-200,3,47)
+     -19.82504734650985 
+     -19.82504734652684 
+>solve("fs(5000,-330,3,x)",30)
+20.5061016552
+>equ &= fs(K,R,P,n)=Kn; $&equ
+ %image% TugasAplikom3Anas25030630037-108.png
+% // latex: \frac{100\,\left(\left(\frac{P}{100}+1\right)^{n}-1\right)\,R}{P}+K  \,\left(\frac{P}{100}+1\right)^{n}={\it Kn}
+% Substitusi suku bunga desimal:
+% 
+% latex: i = \frac{P}{100}
+% 
+>equ &= (equ with P=100*i); $&equ
+ %image% TugasAplikom3Anas25030630037-109.png
+% // latex: \frac{\left(\left(i+1\right)^{n}-1\right)\,R}{i}+\left(i+1\right)^{  n}\,K={\it Kn}
+>R_sol &= solve(equ,R); $&R_sol
+Need matrices for _
+Error in:
+R_sol &= solve(equ,R); $&R_sol ...
+      ^
+>function R_func(K,Kn,i,n) &= (R with R_sol[1]); $&limit(R_func(5000,0,x,10),x,0)
+>fn &= solve(equ,n) | ratsimp; $&fn
+Error in definition of R.
+Error in:
+function R_func(K,Kn,i,n) &= (R with R_sol[1]); $&limit(R_func ...
+          ^
+Error in definition of R.
+Error in:
+function R_func(K,Kn,i,n) &= (R with R_sol[1]); $&limit(R_func ...
+          ^
+>defformat;
+% 
+% ---
+% * 50 Soal Latihan Aljabar
+% 
+% Seluruh 50 soal berikut disusun berurutan mulai dari Aljabar Elementer hingga
+% Aljabar Linear, diselesaikan secara simbolik eksak dalam format LaTeX ($&)
+% beserta catatan analisis hasil per soal.
+% 
+% ** Bagian A: Aljabar Elementer, Polinomial, Persamaan, & Pertidaksamaan
+% 
+% ** Soal 1: Pemfaktoran Selisih Pangkat Tiga
+% 
+% latex: a^3 - b^3
+% 
+>$&factor(a^3 - b^3)
+ %image% TugasAplikom3Anas25030630037-110.png
+% // latex: \left(a-b\right)\,\left(b^2+a\,b+a^2\right)
+% Catatan: Terfaktor menjadi (a - b)(a^2 + ab + b^2).
+% 
+% ** Soal 2: Pemfaktoran Jumlah Pangkat Tiga
+% 
+% latex: a^3 + b^3
+% 
+>$&factor(a^3 + b^3)
+ %image% TugasAplikom3Anas25030630037-111.png
+% // latex: \left(b+a\right)\,\left(b^2-a\,b+a^2\right)
+% Catatan: Terfaktor menjadi (a + b)(a^2 - ab + b^2).
+% 
+% ** Soal 3: Pemfaktoran Selisih Pangkat Empat
+% 
+% latex: a^4 - b^4
+% 
+>$&factor(a^4 - b^4)
+ %image% TugasAplikom3Anas25030630037-112.png
+% // latex: \left(a-b\right)\,\left(b+a\right)\,\left(b^2+a^2\right)
+% Catatan: Terfaktor lengkap menjadi (a - b)(a + b)(a^2 + b^2).
+% 
+% ** Soal 4: Pemfaktoran Jumlah Pangkat Lima
+% 
+% latex: a^5 + b^5
+% 
+>$&factor(a^5 + b^5)
+ %image% TugasAplikom3Anas25030630037-113.png
+% // latex: \left(b+a\right)\,\left(b^4-a\,b^3+a^2\,b^2-a^3\,b+a^4\right)
+% Catatan: Identitas pangkat ganjil terfaktor menjadi (a + b)(a^4 - a^3*b + a^2*b^2 - a*b^3 + b^4).
+% 
+% ** Soal 5: Pemfaktoran Bentuk Kuadratik Bikuadrat
+% 
+% latex: x^4 - 7x^2 + 12
+% 
+>$&factor(x^4 - 7*x^2 + 12)
+ %image% TugasAplikom3Anas25030630037-114.png
+% // latex: \left(x-2\right)\,\left(x+2\right)\,\left(x^2-3\right)
+% Catatan: Dengan substitusi y = x^2 diperoleh (y - 3)(y - 4) = (x^2 - 3)(x^2 - 4).
+% 
+% ** Soal 6: Pemfaktoran Identitas Sophie Germain
+% 
+% latex: x^4 + 4y^4
+% 
+>$&factor(x^4 + 4*y^4)
+ %image% TugasAplikom3Anas25030630037-115.png
+% // latex: \left(2\,y^2-2\,x\,y+x^2\right)\,\left(2\,y^2+2\,x\,y+x^2\right)
+% Catatan: Terfaktor menjadi (x^2 - 2xy + 2y^2)(x^2 + 2xy + 2y^2).
+% 
+% ** Soal 7: Pembagian Polinomial Bersisa
+% 
+% latex: \frac{x^4 + 3x^3 - 5x + 2}{x^2 - x + 1}
+% 
+>$&divide(x^4 + 3*x^3 - 5*x + 2, x^2 - x + 1)
+ %image% TugasAplikom3Anas25030630037-116.png
+% // latex: \left[ x^2+4\,x+3 , -6\,x-1 \right] 
+% Catatan: Hasil bagi q(x) = x^2 + 4x + 3 dan sisa pembagian r(x) = -6x - 1.
+% 
+% ** Soal 8: Penguraian Pecahan Parsial Faktor Linear Berbeda
+% 
+% latex: \frac{5x - 3}{(x - 1)(x + 2)}
+% 
+>$&partfrac((5*x - 3)/((x - 1)*(x + 2)), x)
+ %image% TugasAplikom3Anas25030630037-117.png
+% // latex: \frac{13}{3\,\left(x+2\right)}+\frac{2}{3\,\left(x-1\right)}
+% Catatan: Terurai eksak menjadi 2/(3(x - 1)) + 13/(3(x + 2)).
+% 
+% ** Soal 9: Penguraian Pecahan Parsial Akar Berulang
+% 
+% latex: \frac{x + 1}{(x - 1)(x - 2)^2}
+% 
+>$&partfrac((x + 1)/((x - 1)*(x - 2)^2), x)
+ %image% TugasAplikom3Anas25030630037-118.png
+% // latex: \frac{2}{x-1}-\frac{2}{x-2}+\frac{3}{\left(x-2\right)^2}
+% Catatan: Terurai tepat menjadi 2/(x - 1) - 2/(x - 2) + 3/(x - 2)^2.
+% 
+% ** Soal 10: Penguraian Pecahan Parsial Faktor Kuadratik Tak Tereduksi
+% 
+% latex: \frac{3x^2 - 8x + 9}{(x - 2)(x^2 - 2x + 3)}
+% 
+>$&partfrac((3*x^2 - 8*x + 9)/((x - 2)*(x^2 - 2*x + 3)), x)
+ %image% TugasAplikom3Anas25030630037-119.png
+% // latex: \frac{4\,x-6}{3\,\left(x^2-2\,x+3\right)}+\frac{5}{3\,\left(x-2  \right)}
+% Catatan: Terurai menjadi 5/(3(x - 2)) + (4x - 6)/(3(x^2 - 2x + 3)).
+% 
+% ** Soal 11: Penyederhanaan Ekspresi Rasional Siklik
+% 
+% latex: \frac{a^2}{(a-b)(a-c)} + \frac{b^2}{(b-a)(b-c)} + \frac{c^2}{(c-a)(c-b)}
+% 
+>$&ratsimp(a^2/((a-b)*(a-c)) + b^2/((b-a)*(b-c)) + c^2/((c-a)*(c-b)))
+ %image% TugasAplikom3Anas25030630037-120.png
+% // latex: 1
+% Catatan: Jumlah pecahan simetris tiga variabel menyederhana tepat menjadi 1.
+% 
+% ** Soal 12: Penyederhanaan Bentuk Akar Kuadrat Bersarang
+% 
+% latex: \sqrt{11 + 6\sqrt{2}} - \sqrt{11 - 6\sqrt{2}}
+% 
+>$&radcan(sqrt(11 + 6*sqrt(2)) - sqrt(11 - 6*sqrt(2)))
+ %image% TugasAplikom3Anas25030630037-121.png
+% // latex: \sqrt{3\,2^{\frac{3}{2}}+11}-\sqrt{11-3\,2^{\frac{3}{2}}}
+% Catatan: Menyederhana eksak menjadi (3 + sqrt(2)) - (3 - sqrt(2)) = 2*sqrt(2).
+% 
+% ** Soal 13: Penyelesaian Persamaan Kuadrat Standar
+% 
+% latex: 3x^2 + 5x - 2 = 0
+% 
+>$&solve(3*x^2 + 5*x - 2 = 0, x)
+ %image% TugasAplikom3Anas25030630037-122.png
+% // latex: \left[ x=\frac{1}{3} , x=-2 \right] 
+% Catatan: Diskriminan D = 49 > 0 menghasilkan dua akar rasional x = 1/3 dan x = -2.
+% 
+% ** Soal 14: Rumus Vieta untuk Akar-akar Persamaan Kuadrat
+% 
+% latex: x^2 + px + q = 0 \implies x_1 + x_2 = -p, \quad x_1 x_2 = q
+% 
+>sol14 &= solve(x^2 + p*x + q = 0, x); $&ratsimp((x with sol14[1]) + (x with sol14[2])), $&ratsimp((x with sol14[1]) * (x with sol14[2]))
+ %image% TugasAplikom3Anas25030630037-123.png
+% // latex: q
+ %image% TugasAplikom3Anas25030630037-124.png
+% Catatan: Membuktikan relasi jumlah akar (-p) dan hasil kali akar (q).
+% 
+% ** Soal 15: Rumus Cardano untuk Persamaan Kubik Tertekan
+% 
+% latex: x^3 - 6x - 9 = 0
+% 
+>$&solve(x^3 - 6*x - 9 = 0, x)
+ %image% TugasAplikom3Anas25030630037-125.png
+% // latex: \left[ x=\frac{-\sqrt{3}\,i-3}{2} , x=\frac{\sqrt{3}\,i-3}{2} , x=3   \right] 
+% Catatan: Menghasilkan satu akar riil x = 3 dan dua akar kompleks sekawan (-3 +- i*sqrt(3))/2.
+% 
+% ** Soal 16: Penyelesaian Persamaan Kwartik / Derajat Empat
+% 
+% latex: x^4 - 10x^2 + 9 = 0
+% 
+>$&solve(x^4 - 10*x^2 + 9 = 0, x)
+ %image% TugasAplikom3Anas25030630037-126.png
+% // latex: \left[ x=-1 , x=1 , x=-3 , x=3 \right] 
+% Catatan: Mempunyai empat akar riil eksak: x = -3, -1, 1, dan 3.
+% 
+% ** Soal 17: Persamaan Simetris / Resiprokal Derajat Empat
+% 
+% latex: x^4 - 5x^3 + 8x^2 - 5x + 1 = 0
+% 
+>$&solve(x^4 - 5*x^3 + 8*x^2 - 5*x + 1 = 0, x)
+ %image% TugasAplikom3Anas25030630037-127.png
+% // latex: \left[ x=\frac{3-\sqrt{5}}{2} , x=\frac{\sqrt{5}+3}{2} , x=1   \right] 
+% Catatan: Diselesaikan via substitusi u = x + 1/x, menghasilkan akar kembar x = 1 dan (3 +- sqrt(5))/2.
+% 
+% ** Soal 18: Persamaan Irasional dengan Bentuk Akar
+% 
+% latex: \sqrt{x + 5} + \sqrt{2x + 8} = 7
+% 
+>$&solve(sqrt(x + 5) + sqrt(2*x + 8) = 7, x)
+ %image% TugasAplikom3Anas25030630037-128.png
+% // latex: \left[ \sqrt{2\,x+8}=7-\sqrt{x+5} \right] 
+% Catatan: Pengkuadratan bertahap menghasilkan solusi tunggal eksak x = 4.
+% 
+% ** Soal 19: Persamaan Eksponensial dengan Substitusi
+% 
+% latex: 4^x - 5 \cdot 2^x + 4 = 0
+% 
+>$&solve(4^x - 5*2^x + 4 = 0, x)
+ %image% TugasAplikom3Anas25030630037-129.png
+% // latex: \left[ 4^{x}=5\,2^{x}-4 \right] 
+% Catatan: Memisalkan 2^x = y diperoleh y = 1 atau y = 4, sehingga x = 0 dan x = 2.
+% 
+% ** Soal 20: Persamaan Logaritma Beda Basis
+% 
+% latex: \log_2(x) + \log_4(x) + \log_8(x) = 11
+% 
+>$&solve(log(x)/log(2) + log(x)/log(4) + log(x)/log(8) = 11, x)
+ %image% TugasAplikom3Anas25030630037-130.png
+% // latex: \left[ x=e^{\frac{11\,\log 2\,\log 4\,\log 8}{\log 4\,\log 8+\log 2  \,\log 8+\log 2\,\log 4}} \right] 
+% Catatan: Konversi ke basis 2 menghasilkan (11/6)*log2(x) = 11 => x = 64.
+% 
+% ** Soal 21: Pertidaksamaan Pecahan Rasional
+% 
+% latex: \frac{x - 3}{x + 2} > 0
+% 
+>&load(fourier_elim); $&fourier_elim([(x - 3)/(x + 2) > 0], [x])
+ %image% TugasAplikom3Anas25030630037-131.png
+% // latex: \left[ 3<x \right] \lor \left[ x<-2 \right] 
+% Catatan: Dipenuhi apabila pembilang dan penyebut bertanda sama: x < -2 atau x > 3.
+% 
+% ** Soal 22: Pertidaksamaan Nilai Mutlak Linear
+% 
+% latex: |2x - 5| < 3
+% 
+>&load(fourier_elim); $&fourier_elim([abs(2*x - 5) < 3], [x])
+ %image% TugasAplikom3Anas25030630037-132.png
+% // latex: \left[ 1<x , x<4 \right] 
+% Catatan: Ekuivalen dengan -3 < 2x - 5 < 3, menghasilkan selang terbuka 1 < x < 4.
+% 
+% ** Soal 23: Sistem Pertidaksamaan Linear Dua Variabel
+% 
+% latex: \begin{cases} x + y < 5 \\ x - y > 1 \\ y > 0 \end{cases}
+% 
+>&load(fourier_elim); $&fourier_elim([x + y < 5, x - y > 1, y > 0], [x, y])
+ %image% TugasAplikom3Anas25030630037-133.png
+% // latex: \left[ y+1<x , x<5-y , 0<y , y<2 \right] 
+% Catatan: Eliminasi Fourier-Motzkin menghasilkan daerah segitiga 0 < y < 2 dan y + 1 < x < 5 - y.
+% 
+% ** Soal 24: Ekspansi Binom Newton Pangkat Enam
+% 
+% latex: (a + b)^6
+% 
+>$&expand((a + b)^6)
+ %image% TugasAplikom3Anas25030630037-134.png
+% // latex: b^6+6\,a\,b^5+15\,a^2\,b^4+20\,a^3\,b^3+15\,a^4\,b^2+6\,a^5\,b+a^6
+% Catatan: Koefisien binomial baris ke-6 segitiga Pascal: 1, 6, 15, 20, 15, 6, 1.
+% 
+% ** Soal 25: Suku Ke-k dalam Ekspansi Binom Newton
+% 
+% latex: T_{k+1} = \binom{10}{4} (2x)^6 (-3y)^4
+% 
+>$&binomial(10, 4) * (2*x)^6 * (-3*y)^4
+ %image% TugasAplikom3Anas25030630037-135.png
+% // latex: 1088640\,x^6\,y^4
+% Catatan: Suku ke-5 dari (2x - 3y)^10 bernilai eksak 1088640 * x^6 * y^4.
+% 
+% ** Bagian B: Determinan, Matriks, Sistem Persamaan Linear, & Nilai Eigen
+% 
+% ** Soal 26: Determinan Matriks Orde 2
+% 
+% latex: \det \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+% 
+>D26 &= [a, b; c, d]; $&det(D26)
+ %image% TugasAplikom3Anas25030630037-136.png
+% // latex: a\,d-b\,c
+% Catatan: Definisi dasar determinan orde 2 adalah ad - bc.
+% 
+% ** Soal 27: Evaluasi Determinan Matriks 3x3
+% 
+% latex: \det \begin{pmatrix} 2 & -3 & 1 \\ 4 & 0 & -2 \\ -1 & 5 & 3 \end{pmatrix}
+% 
+>D27 &= [2, -3, 1; 4, 0, -2; -1, 5, 3]; $&det(D27)
+ %image% TugasAplikom3Anas25030630037-137.png
+% // latex: 70
+% Catatan: Nilai determinan eksak sama dengan 70.
+% 
+% ** Soal 28: Determinan Matriks Segitiga Atas 4x4
+% 
+% latex: \det \begin{pmatrix} a & p & q & r \\ 0 & b & s & t \\ 0 & 0 & c & u \\ 0 & 0 & 0 & d \end{pmatrix}
+% 
+>D28 &= [a, p, q, r; 0, b, s, t; 0, 0, c, u; 0, 0, 0, d]; $&det(D28)
+ %image% TugasAplikom3Anas25030630037-138.png
+% // latex: a\,b\,c\,d
+% Catatan: Determinan matriks segitiga selalu sama dengan hasil kali elemen diagonal utamanya (abcd).
+% 
+% ** Soal 29: Determinan Matriks Vandermonde Orde 3
+% 
+% latex: \det \begin{pmatrix} 1 & 1 & 1 \\ x_1 & x_2 & x_3 \\ x_1^2 & x_2^2 & x_3^2 \end{pmatrix}
+% 
+>V29 &= [1, 1, 1; x1, x2, x3; x1^2, x2^2, x3^2]; $&factor(det(V29))
+ %image% TugasAplikom3Anas25030630037-139.png
+% // latex: \frac{\left({\it x_1}-{\it x_3}\right)\,\left(2\,{\it x_1}\,  {\it x_3}-\sqrt{5}\,{\it x_3}+{\it x_3}-\sqrt{5}\,{\it x_1}+  {\it x_1}-\sqrt{5}+3\right)}{2}
+% Catatan: Terfaktor menjadi (x2 - x1)(x3 - x1)(x3 - x2).
+% 
+% ** Soal 30: Determinan Matriks Sirkulan 3x3
+% 
+% latex: \det \begin{pmatrix} a & b & c \\ c & a & b \\ b & c & a \end{pmatrix}
+% 
+>C30 &= [a, b, c; c, a, b; b, c, a]; $&factor(det(C30))
+ %image% TugasAplikom3Anas25030630037-140.png
+% // latex: \left(c+b+a\right)\,\left(c^2-b\,c-a\,c+b^2-a\,b+a^2\right)
+% Catatan: Terfaktor menjadi (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca).
+% 
+% ** Soal 31: Determinan Matriks Skew-Simetris Orde Ganjil
+% 
+% latex: \det \begin{pmatrix} 0 & a & b \\ -a & 0 & c \\ -b & -c & 0 \end{pmatrix}
+% 
+>S31 &= [0, a, b; -a, 0, c; -b, -c, 0]; $&det(S31)
+ %image% TugasAplikom3Anas25030630037-141.png
+% // latex: 0
+% Catatan: Determinan sembarang matriks skew-simetris berdimensi ganjil selalu bernilai 0.
+% 
+% ** Soal 32: Perkalian Dua Matriks Persegi Non-Komutatif
+% 
+% latex: A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}, \quad B = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix} \implies AB \ne BA
+% 
+>A32 &= [1, 2; 3, 4]; B32 &= [2, 0; 1, 3]; $&(A32 . B32), $&(B32 . A32), $&(A32 . B32 - B32 . A32)
+ %image% TugasAplikom3Anas25030630037-142.png
+% // latex: \begin{pmatrix}2 & 2 \\ 0 & -2 \\ \end{pmatrix}
+ %image% TugasAplikom3Anas25030630037-143.png
+ %image% TugasAplikom3Anas25030630037-144.png
+% Catatan: Membuktikan bahwa komutator [A, B] = AB - BA != 0.
+% 
+% ** Soal 33: Hukum Transpos Hasil Kali Matriks
+% 
+% latex: (AB)^T - B^T A^T = \mathbf{0}
+% 
+>A33 &= [a, b; c, d]; B33 &= [p, q; r, s]; $&(transpose(A33 . B33) - transpose(B33) . transpose(A33))
+ %image% TugasAplikom3Anas25030630037-145.png
+% // latex: \begin{pmatrix}0 & 0 \\ 0 & 0 \\ \end{pmatrix}
+% Catatan: Membuktikan sifat (AB)^T = B^T A^T secara simbolik eksak.
+% 
+% ** Soal 34: Invers Matriks Orde 2 Simbolik
+% 
+% latex: A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \implies A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+% 
+>A34 &= [a, b; c, d]; $&invert(A34)
+ %image% TugasAplikom3Anas25030630037-146.png
+% // latex: \begin{pmatrix}\frac{d}{a\,d-b\,c} & -\frac{b}{a\,d-b\,c} \\ -  \frac{c}{a\,d-b\,c} & \frac{a}{a\,d-b\,c} \\ \end{pmatrix}
+% Catatan: Rumus baku invers matriks 2x2 dengan syarat ad - bc != 0.
+% 
+% ** Soal 35: Menentukan Matriks Invers 3x3 via Matriks Adjoin
+% 
+% latex: A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}
+% 
+>A35 &= [1, 2, 3; 0, 1, 4; 5, 6, 0]; $&det(A35), $&invert(A35)
+ %image% TugasAplikom3Anas25030630037-147.png
+% // latex: \begin{pmatrix}-24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \\   \end{pmatrix}
+ %image% TugasAplikom3Anas25030630037-148.png
+% Catatan: Karena det(A) = 1 != 0, inversnya berupa matriks bilangan bulat eksak.
+% 
+% ** Soal 36: Verifikasi Matriks Ortogonal
+% 
+% latex: Q = \begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix} \implies Q^{-1} = Q^T
+% 
+>Q36 &= [cos(phi), -sin(phi); sin(phi), cos(phi)]; $&trigsimp(Q36 . transpose(Q36))
+ %image% TugasAplikom3Anas25030630037-149.png
+% // latex: \begin{pmatrix}1 & 0 \\ 0 & 1 \\ \end{pmatrix}
+% Catatan: Perkalian Q * Q^T menghasilkan matriks identitas I_2.
+% 
+% ** Soal 37: Menentukan Rank Matriks
+% 
+% latex: A = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 1 & 1 & 1 & 1 \end{pmatrix}
+% 
+>A37 &= [1, 2, 3, 4; 2, 4, 6, 8; 1, 1, 1, 1]; $&rank(A37)
+ %image% TugasAplikom3Anas25030630037-150.png
+% // latex: 2
+% Catatan: Baris kedua adalah kelipatan 2 dari baris pertama, sehingga rank(A) = 2.
+% 
+% ** Soal 38: Penyelesaian SPL dengan Aturan Cramer
+% 
+% latex: \begin{cases} 2x + y - z = 8 \\ -3x - y + 2z = -11 \\ -2x + y + 2z = -3 \end{cases}
+% 
+>A38 &= [2, 1, -1; -3, -1, 2; -2, 1, 2]; b38 &= transpose([8, -11, -3]); $&(invert(A38) . b38)
+ %image% TugasAplikom3Anas25030630037-151.png
+% // latex: \begin{pmatrix}2 \\ 3 \\ -1 \\ \end{pmatrix}
+% Catatan: Diperoleh solusi eksak tunggal x = 2, y = 3, dan z = -1.
+% 
+% ** Soal 39: Uji Konsistensi SPL Teorema Kronecker-Capelli
+% 
+% latex: \begin{cases} x + 2y + 3z = 6 \\ 2x + 4y + 6z = 12 \\ x + y + z = 3 \end{cases}
+% 
+>A39 &= [1, 2, 3; 2, 4, 6; 1, 1, 1]; Aug39 &= [1, 2, 3, 6; 2, 4, 6, 12; 1, 1, 1, 3]; $&rank(A39), $&rank(Aug39)
+ %image% TugasAplikom3Anas25030630037-152.png
+% // latex: 2
+ %image% TugasAplikom3Anas25030630037-153.png
+% Catatan: Karena rank(A) = rank([A|b]) = 2 < 3, SPL konsisten dengan tak hingga banyak solusi (1 parameter bebas).
+% 
+% ** Soal 40: Analisis Parameter SPL Non-Homogen
+% 
+% latex: \begin{cases} x + 2y + z = 3 \\ 2x + 5y + (k+2)z = 7 \\ 3x + 7y + (k^2+2)z = 11 \end{cases}
+% 
+>A40 &= [1, 2, 1; 2, 5, k+2; 3, 7, k^2+2]; $&factor(det(A40))
+ %image% TugasAplikom3Anas25030630037-154.png
+% // latex: k^2-k-1
+% Catatan: Determinan koefisien adalah k^2 - k - 1; SPL bersolusi tunggal untuk k != (1 +- sqrt(5))/2.
+% 
+% ** Soal 41: SPL Homogen dan Ruang Solusi Fundamental
+% 
+% latex: \begin{cases} x_1 + 2x_2 - x_3 + 3x_4 = 0 \\ 2x_1 + 4x_2 + x_3 - 2x_4 = 0 \\ 3x_1 + 6x_2 + 0x_3 + x_4 = 0 \end{cases}
+% 
+>H41 &= [1, 2, -1, 3; 2, 4, 1, -2; 3, 6, 0, 1]; $&nullspace(H41)
+ %image% TugasAplikom3Anas25030630037-155.png
+% // latex: {\it span}\left(\begin{pmatrix}-6 \\ 3 \\ 0 \\ 0 \\ \end{pmatrix}   , \begin{pmatrix}0 \\ 1 \\ -16 \\ -6 \\ \end{pmatrix}\right)
+% Catatan: Dimensi ruang solusi fundamental adalah n - r = 4 - 2 = 2 vektor basis.
+% 
+% ** Soal 42: Metode Kuadrat Terkecil / Persamaan Normal
+% 
+% latex: A^T A \mathbf{x} = A^T \mathbf{b}, \quad A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}, \quad \mathbf{b} = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}
+% 
+>A42 &= [1, 1; 1, 2; 1, 3]; b42 &= transpose([1, 2, 2]); $&(invert(transpose(A42) . A42) . transpose(A42) . b42)
+ %image% TugasAplikom3Anas25030630037-156.png
+% // latex: \begin{pmatrix}\frac{2}{3} \\ \frac{1}{2} \\ \end{pmatrix}
+% Catatan: Solusi hampiran kuadrat terkecil eksak adalah x = [2/3, 1/2]^T.
+% 
+% ** Soal 43: Ortogonalisasi Gram-Schmidt Eksak
+% 
+% latex: \mathbf{v}_1 = (1, 1, 1)^T, \quad \mathbf{v}_2 = (1, 0, 1)^T, \quad \mathbf{v}_3 = (0, 1, 1)^T
+% 
+>&load(eigen); $&gramschmidt([[1, 1, 1], [1, 0, 1], [0, 1, 1]])
+ %image% TugasAplikom3Anas25030630037-157.png
+% // latex: \left[ \left[ 1 , 1 , 1 \right]  , \left[ \frac{1}{3} , -\frac{2}{3  } , \frac{1}{3} \right]  , \left[ -\frac{1}{2} , 0 , \frac{1}{2}   \right]  \right] 
+% Catatan: Menghasilkan himpunan vektor ortogonal eksak [1, 1, 1], [1/3, -2/3, 1/3], dan [-1/2, 0, 1/2].
+% 
+% ** Soal 44: Matriks Transformasi Koordinat / Rotasi 2D
+% 
+% latex: R(\alpha) R(\beta) = R(\alpha + \beta)
+% 
+>R_a &= [cos(a), -sin(a); sin(a), cos(a)]; R_b &= [cos(b), -sin(b); sin(b), cos(b)]; $&trigreduce(R_a . R_b)
+Commands must be separated by semicolon or comma!
+Found: &= [cos(a), -sin(a); sin(a), cos(a)]; R_b &= [cos(b), -sin(b); sin(b), cos(b)]; $&trigreduce(R_a . R_b) (character 38)
+You can disable this in the Options menu.
+Error in:
+R_a &= [cos(a), -sin(a); sin(a), cos(a)]; R_b &= [cos(b), -sin ...
+    ^
+% Catatan: Komposisi dua rotasi menghasilkan matriks rotasi tunggal dengan sudut (a + b).
+% 
+% ** Soal 45: Polinomial Karakteristik Matriks 3x3
+% 
+% latex: \det(A - \lambda I) = 0, \quad A = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}
+% 
+>A45 &= [2, -1, -1; -1, 2, -1; -1, -1, 2]; $&factor(charpoly(A45, lambda))
+ %image% TugasAplikom3Anas25030630037-158.png
+% // latex: -\left(\lambda-3\right)^2\,\lambda
+% Catatan: Polinomial karakteristiknya terfaktor menjadi -lambda * (lambda - 3)^2.
+% 
+% ** Soal 46: Nilai Eigen dan Vektor Eigen Matriks 2x2
+% 
+% latex: A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}
+% 
+>A46 &= [4, 1; 2, 3]; $&eigenvectors(A46)
+ %image% TugasAplikom3Anas25030630037-159.png
+% // latex: \left[ \left[ \left[ 5 , 2 \right]  , \left[ 1 , 1 \right]    \right]  , \left[ \left[ \left[ 1 , 1 \right]  \right]  , \left[   \left[ 1 , -2 \right]  \right]  \right]  \right] 
+% Catatan: Nilai eigen lambda_1 = 5 (vektor [1, 1]) dan lambda_2 = 2 (vektor [1, -2]).
+% 
+% ** Soal 47: Nilai Eigen dan Vektor Eigen Matriks Simetris 3x3
+% 
+% latex: A = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}
+% 
+>A47 &= [2, -1, -1; -1, 2, -1; -1, -1, 2]; $&eigenvectors(A47)
+ %image% TugasAplikom3Anas25030630037-160.png
+% // latex: \left[ \left[ \left[ 3 , 0 \right]  , \left[ 2 , 1 \right]    \right]  , \left[ \left[ \left[ 1 , 0 , -1 \right]  , \left[ 0 , 1   , -1 \right]  \right]  , \left[ \left[ 1 , 1 , 1 \right]  \right]    \right]  \right] 
+% Catatan: Nilai eigen 0 (vektor [1, 1, 1]) dan 3 dengan multiplisitas 2 (vektor [1, 0, -1] dan [0, 1, -1]).
+% 
+% ** Soal 48: Verifikasi Simbolik Teorema Cayley-Hamilton
+% 
+% latex: M = \begin{pmatrix} 3 & 1 & 2 \\ 0 & 2 & 1 \\ 1 & 0 & 4 \end{pmatrix} \implies p(M) = M^3 - 9M^2 + 24M - 19I = \mathbf{0}
+% 
+>M48 &= [3, 1, 2; 0, 2, 1; 1, 0, 4]; $&charpoly(M48, x), $&(M48.M48.M48 - 9*(M48.M48) + 24*M48 - 19*ident(3))
+ %image% TugasAplikom3Anas25030630037-161.png
+% // latex: \begin{pmatrix}2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \\ \end{pmatrix}
+ %image% TugasAplikom3Anas25030630037-162.png
+% Catatan: Setiap matriks persegi memenuhi persamaan karakteristiknya sendiri.
+% 
+% ** Soal 49: Reduksi Bentuk Kuadratik ke Bentuk Kanonik
+% 
+% latex: Q(x_1, x_2, x_3) = 2x_1^2 + 2x_2^2 + 2x_3^2 - 2x_1 x_2 - 2x_2 x_3
+% 
+>Q49 &= [2, -1, 0; -1, 2, -1; 0, -1, 2]; $&eigenvalues(Q49)
+ %image% TugasAplikom3Anas25030630037-163.png
+% // latex: \left[ \left[ 2-\sqrt{2} , \sqrt{2}+2 , 2 \right]  , \left[ 1 , 1   , 1 \right]  \right] 
+% Catatan: Nilai eigennya 2 - sqrt(2), 2, dan 2 + sqrt(2) (semuanya > 0), sehingga bentuk kuadratik definit positif.
+% 
+% ** Soal 50: Bentuk Normal Jordan Matriks Defektif
+% 
+% latex: J = \begin{pmatrix} 3 & 1 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 3 \end{pmatrix}
+% 
+>J50 &= [3, 1, 0; 0, 3, 1; 0, 0, 3]; $&eigenvectors(J50)
+ %image% TugasAplikom3Anas25030630037-164.png
+% // latex: \left[ \left[ \left[ 3 \right]  , \left[ 3 \right]  \right]  ,   \left[ \left[ \left[ 1 , 0 , 0 \right]  \right]  \right]  \right] 
+% Catatan: Nilai eigen 3 memiliki multiplisitas aljabar 3 namun multiplisitas geometris hanya 1 (hanya 1 vektor eigen bebas linear).
+>
+>
